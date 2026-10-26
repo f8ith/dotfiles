@@ -131,8 +131,28 @@ source $ZSH_PLUGINS_HOME/fast-syntax-highlighting/fast-syntax-highlighting.plugi
 FZF_DEFAULT_OPTS="--walker-skip=node_modules,.git"
 FZF_DEFAULT_COMMAND="-type f --hidden --exclude '*.xml'"
 
-export NVM_DIR="$HOME/.config/nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+# pnpm
+export PNPM_HOME='/home/faith/local/share/pnpm'
+case ":$PATH:" in
+  ":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
+
+countryrun() {
+  # Fetch the country code of the current public IP
+  COUNTRY=$(curl -s ipinfo.io | jq -r ".country")
+
+  if [ "$COUNTRY" = "$1" ]; then
+      ${@:2}
+  else
+      echo "not on a $1 IP address (Detected: ${COUNTRY:-Unknown})."
+  fi
+}
+
+codex() {
+  http_proxy="$LOCAL_HTTP_PROXY_URL" countryrun "US" pnpm dlx @openai/codex ${@}
+}
 
 source ~/.p10k.zsh

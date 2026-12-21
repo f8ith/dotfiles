@@ -29,11 +29,22 @@ return {
   -- },
   --  'connorholyday/vim-snazzy'
   --  'navarasu/onedark.nvim'
+  -- {
+  --   "morhetz/gruvbox",
+  --   name = "gruvbox",
+  --   config = function()
+  --     vim.cmd("colorscheme gruvbox")
+  --   end,
+  -- },
   {
-    "morhetz/gruvbox",
-    name = "gruvbox",
+    "timmypidashev/darkbox.nvim",
+    lazy = false,
+    priority = 1000,
     config = function()
-      vim.cmd("colorscheme gruvbox")
+      require("darkbox").setup({
+        contrast = "retro",
+      })
+      vim.cmd.colorscheme("darkbox")
     end,
   },
   --{
@@ -75,6 +86,13 @@ return {
         filters = {
           git_ignored = false,
         },
+        view = {
+          width = {
+            min = 20,
+            max = 50,
+          },
+          adaptive_size = true,
+        }
       })
     end,
   },

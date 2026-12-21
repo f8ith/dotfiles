@@ -7,8 +7,8 @@ vim.opt.shiftwidth = 2
 vim.opt.expandtab = true
 vim.opt.tabstop = 2
 vim.opt.completeopt = {
-	menuone = true,
-	noselect = true,
+	"menuone",
+  "noselect"
 }
 vim.opt.lazyredraw = true
 vim.opt.icm = "nosplit"

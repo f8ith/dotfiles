@@ -1,0 +1,368 @@
+# ==============================================================================
+# General & Autostart
+# ==============================================================================
+[general]
+mod_key = "Super"
+autostart = [
+    "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP",
+    "noctalia",
+    "fcitx5",
+    "/usr/lib/polkit-kde-authentication-agent-1",
+    "easyeffects --gapplication-service",
+]
+xwayland_native_resolution = true
+
+# ==============================================================================
+# Environment Variables
+# ==============================================================================
+[environment]
+XCURSOR_SIZE = "12"
+
+# ==============================================================================
+# Outputs
+# ==============================================================================
+# You can use the connector name ("DP-1") or a monitor descriptor from `umbriel outputs`.
+# Omitting `position` and `scale` uses automatic layout/scaling.
+[output.DP-1]
+mode = "2560x1440@165"
+vrr = "fullscreen"
+tearing = false
+
+# ==============================================================================
+# Look & Feel
+# ==============================================================================
+[appearance]
+border_width = 1
+corner_radius = 4
+
+[appearance.shadow]
+enabled = true
+softness = 4
+offset_x = 0
+offset_y = 0
+
+[appearance.blur]
+enabled = true
+radius = 6
+passes = 3
+optimized = true
+contrast = 0.89
+brightness = 0.82
+noise = 0.0117
+saturation = 1.17 # approximates Hyprland vibrancy = 0.1696
+
+[colors]
+shadow = "#1a1a1aee"
+
+# ==============================================================================
+# Animations
+# ==============================================================================
+[animation]
+enabled = true
+
+[animation.beziers]
+easeOutQuint   = [0.23, 1.0,  0.32, 1.0]
+easeInOutCubic = [0.65, 0.05, 0.36, 1.0]
+linear         = [0.0,  0.0,  1.0,  1.0]
+almostLinear   = [0.5,  0.5,  0.75, 1.0]
+quick          = [0.15, 0.0,  0.1,  1.0]
+
+# Converted from Hyprland spring (mass=1, stiffness=238.1191, damping=24.2128)
+# Umbriel uses damping ratio: 24.2128 / (2 * sqrt(238.1191)) ≈ 0.785
+[animation.springs.easy]
+stiffness = 238.12
+damping = 0.785
+
+[animation.border]
+enabled = true
+duration_ms = 539
+curve = "easeOutQuint"
+
+[animation.windows_move]
+enabled = true
+curve = "easy"
+
+[animation.windows_resize]
+enabled = true
+curve = "easy"
+
+[animation.windows_in]
+enabled = true
+curve = "easy"
+style = "popin"
+scale = 0.87
+
+[animation.windows_out]
+enabled = true
+duration_ms = 149
+curve = "linear"
+style = "popin"
+scale = 0.87
+
+[animation.windows_opacity]
+enabled = true
+duration_ms = 303
+curve = "quick"
+
+# Kept disabled so Noctalia layers (which had no_anim = true) don't double-animate
+[animation.layers]
+enabled = false
+
+[animation.workspaces]
+enabled = false
+
+# ==============================================================================
+# Layouts
+# ==============================================================================
+[layout]
+mode = "scrolling"
+gap = 10 # matches Hyprland gaps_in = 5 (10px between windows) & gaps_out = 10
+
+[layout.dwindle]
+preserve_split = true
+
+[layout.master]
+new_becomes_master = true
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+
+# ==============================================================================
+# Workspaces (DP-1, persistent 1-9 & 0)
+# ==============================================================================
+[[workspace]]
+name = "1"
+home_output = "DP-1"
+order = 1
+persistent = true
+
+[[workspace]]
+name = "2"
+home_output = "DP-1"
+order = 2
+persistent = true
+
+[[workspace]]
+name = "3"
+home_output = "DP-1"
+order = 3
+persistent = true
+
+[[workspace]]
+name = "4"
+home_output = "DP-1"
+order = 4
+persistent = true
+layout.mode = "stacking" # equivalent to Hyprland floating layout
+
+[[workspace]]
+name = "5"
+home_output = "DP-1"
+order = 5
+persistent = true
+
+[[workspace]]
+name = "6"
+home_output = "DP-1"
+order = 6
+persistent = true
+
+[[workspace]]
+name = "7"
+home_output = "DP-1"
+order = 7
+persistent = true
+
+[[workspace]]
+name = "8"
+home_output = "DP-1"
+order = 8
+persistent = true
+
+[[workspace]]
+name = "9"
+home_output = "DP-1"
+order = 9
+persistent = true
+
+[[workspace]]
+name = "0"
+home_output = "DP-1"
+order = 10
+persistent = true
+
+# Named scratchpad (replaces Hyprland special:magic)
+[[scratchpad]]
+name = "magic"
+
+# ==============================================================================
+# Input & Devices
+# ==============================================================================
+[input]
+tiled_edge_resize = false
+
+[input.cursor]
+size = 24
+
+[input.focus]
+follows_mouse = "sloppy"
+hover_raises = false
+
+[input.keyboard]
+layout = "us"
+variant = ""
+model = ""
+options = ""
+
+[input.mouse]
+accel_profile = "flat"
+sensitivity = 0.0
+
+[input.touchpad]
+accel_profile = "flat"
+sensitivity = 0.0
+scroll_method = "two_finger"
+tap_button_map = "left_right_middle"
+click_method = "clickfinger"
+scroll_factor = 0.8
+natural_scroll = false
+
+[input.touchpad.gestures.three_finger]
+left = "workspaces"
+right = "workspaces"
+up = "none"
+down = "none"
+
+[[input.device]]
+name = "snsl002e:00-2c2f:002e-touchpad"
+sensitivity = 0.3
+
+[[input.device]]
+name = "dualsense-wireless-controller-touchpad"
+enabled = false
+
+# ==============================================================================
+# Keybindings
+# ==============================================================================
+# Note: Mod+LMB drag and Mod+RMB resize are built into Umbriel by default.
+[keybinds]
+# Programs & session
+"Mod+Return"  = { action = "spawn kitty", repeat = false }
+"Mod+Shift+R" = { action = "config-reload", repeat = false }
+"Mod+Shift+C" = { action = "window-close", repeat = false }
+"Mod+E"       = { action = "spawn dolphin", repeat = false }
+
+# Window state & layouts
+"Mod+V"     = { action = "window-toggle-floating", repeat = false }
+"Mod+Slash" = { action = "layout-toggle-split", repeat = false }
+"Mod+Tab"   = { action = "workspace-set-layout toggle scrolling dwindle master stacking", repeat = false }
+"Mod+F"     = { action = "window-toggle-fullscreen", repeat = false }
+
+# Focus (vim keys)
+"Mod+H" = "window-focus-left"
+"Mod+L" = "window-focus-right"
+"Mod+K" = "window-focus-up"
+"Mod+J" = "window-focus-down"
+
+# Move windows
+"Mod+Shift+H" = "window-move-left"
+"Mod+Shift+L" = "window-move-right"
+"Mod+Shift+K" = "window-move-up"
+"Mod+Shift+J" = "window-move-down"
+
+# Resize windows (fractional steps; ~0.05 is ~5% of output size)
+"Mod+Alt+H" = "window-modify-width-right -0.05"
+"Mod+Alt+L" = "window-modify-width-right +0.05"
+"Mod+Alt+K" = "window-modify-height-down +0.05"
+"Mod+Alt+J" = "window-modify-height-down -0.05"
+
+# Switch workspaces
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+5" = "workspace-switch 5"
+"Mod+6" = "workspace-switch 6"
+"Mod+7" = "workspace-switch 7"
+"Mod+8" = "workspace-switch 8"
+"Mod+9" = "workspace-switch 9"
+"Mod+0" = "workspace-switch 0"
+
+# Move windows to workspace without following (follow = false)
+"Mod+Shift+1" = "window-move-to-workspace-silent 1"
+"Mod+Shift+2" = "window-move-to-workspace-silent 2"
+"Mod+Shift+3" = "window-move-to-workspace-silent 3"
+"Mod+Shift+4" = "window-move-to-workspace-silent 4"
+"Mod+Shift+5" = "window-move-to-workspace-silent 5"
+"Mod+Shift+6" = "window-move-to-workspace-silent 6"
+"Mod+Shift+7" = "window-move-to-workspace-silent 7"
+"Mod+Shift+8" = "window-move-to-workspace-silent 8"
+"Mod+Shift+9" = "window-move-to-workspace-silent 9"
+"Mod+Shift+0" = "window-move-to-workspace-silent 0"
+
+# Scratchpad ("magic" special workspace)
+"Mod+X"       = { action = "scratchpad-toggle magic", repeat = false }
+"Mod+Shift+X" = { action = "window-move-to-scratchpad magic", repeat = false }
+
+# Scroll through workspaces
+"Mod+WheelDown" = "workspace-next"
+"Mod+WheelUp"   = "workspace-previous"
+
+# Media playback (works while locked)
+"XF86AudioNext"  = { action = "spawn playerctl next", allow_when_locked = true }
+"XF86AudioPause" = { action = "spawn playerctl play-pause", allow_when_locked = true, repeat = false }
+"XF86AudioPlay"  = { action = "spawn playerctl play-pause", allow_when_locked = true, repeat = false }
+"XF86AudioPrev"  = { action = "spawn playerctl previous", allow_when_locked = true }
+
+# Noctalia
+"Alt+Space"     = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+Comma"     = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Alt+Tab"       = "spawn noctalia msg window-switcher hold"
+"Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse"
+
+# Volume & brightness via Noctalia
+"XF86AudioRaiseVolume"  = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume"  = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute"         = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute"      = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"XF86MonBrightnessUp"   = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# Screenshots via Noctalia
+"Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Print"       = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+
+# ==============================================================================
+# Window Rules
+# ==============================================================================
+# Enable blur on windows
+[[window_rule]]
+blur = true
+
+# Ignore maximize requests from all apps
+[[window_rule]]
+default_maximize = false
+
+# Noctalia Settings
+[[window_rule]]
+match.app_id = "^dev\\.noctalia\\.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1080, height = 920 }
+
+# Steam on workspace 4 silently
+[[window_rule]]
+match.app_id = "^steam$"
+default_workspace = "5"
+default_focused = false
+
+# ==============================================================================
+# Layer Rules
+# ==============================================================================
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$"
+blur = true
+blur_ignore_alpha = 0.5
+blur_popups = true
+
+[include.optional]
+files = ["noctalia.toml"]

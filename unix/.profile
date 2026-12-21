@@ -4,7 +4,7 @@ export ELECTRON_OZONE_PLATFORM_HINT="auto"
 
 export EDITOR="nvim"
 export TERMINAL="wezterm"
-export BROWSER="brave"
+export BROWSER="zen-browser"
 
 # Fcitx settings
 export QT_QPA_PLATFORMTHEME="qt5ct"
@@ -14,6 +14,7 @@ export XDG_CONFIG_HOME="$HOME/.config"
 #export GTK_IM_MODULE=fcitx
 export QT_IM_MODULES="wayland;fcitx;ibus"
 export XMODIFIERS=@im=fcitx
+export SDL_IM_MODULE=fcitx
 
 export SYSTEM_TYPE=$(uname -s)
 export PATH="$HOME/bin:$HOME/go/bin/:$HOME/.cargo/bin:$HOME/.local/bin:$PATH"
